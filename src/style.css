@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0c0f;
+  --color-raised: #111318;
+  --color-line: #21242c;
+  --color-ink: #d9dce1;
+  --color-dim: #7c8290;
+  --color-amber: #e8b339;
+  --color-teal: #5fb3ae;
+  --color-green: #6bcf7f;
+
+  --font-sans: "Ubuntu Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+::selection {
+  background: #e8b339;
+  color: #0b0c0f;
+}
+
+#cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: #e8b339;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+#hero-out {
+  opacity: 0;
+  animation: reveal 0.5s ease forwards;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor {
+    animation: none;
+  }
+
+  #hero-out {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+nav a::before {
+  content: "./";
+  color: #7c8290;
+}
